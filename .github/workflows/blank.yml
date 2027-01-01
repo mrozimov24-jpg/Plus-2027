@@ -8,7 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack project
-        run: unzip -o puls_2027_android_project(1).zip -d project
+        run: |
+          ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
+          unzip -o "$ZIP_FILE" -d project
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
